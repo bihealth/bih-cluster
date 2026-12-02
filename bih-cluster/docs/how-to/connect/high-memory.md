@@ -2,7 +2,7 @@
 
 The cluster has 4 high-memory nodes with 0.75 (2x), 1.5 (2x), and 1x4 (1x) TB of RAM.
 You can connect to these nodes using the `highmem` SLURM partition (see below).
-Jobs allocating more than 200 GB of RAM are automatically routed to the `highmem` nodes.
+Jobs allocating more than 350 GB of RAM are automatically routed to the `highmem` nodes.
 
 !!! info
     Fair use rules apply.
@@ -20,17 +20,17 @@ PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
 highmem      up 14-00:00:0      5   idle hpc-mem-[1-5] 
 ```
 
-To connect to one of them, simply allocate more than 200GB of RAM in your job.
+To connect to one of them, simply allocate more than 350 GB of RAM in your job.
 
 ```
-hpc-login-1:~$ srun --pty --mem=300GB bash -i
+hpc-login-1:~$ srun --pty --mem=400GB bash -i
 hpc-mem-1:~$
 ```
 
 You can also pick one of the hostnames:
 
 ```
-hpc-login-1:~$ srun --pty --mem=300GB --nodelist=hpc-mem-2 bash -i
+hpc-login-1:~$ srun --pty --mem=400GB --nodelist=hpc-mem-2 bash -i
 hpc-mem-2:~$
 ```
 
