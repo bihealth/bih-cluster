@@ -34,13 +34,10 @@ If it cannot be helped (e.g., if you need to run some debugging application that
 
 ### Tracking Local Storage `localtmp`
 
-!!! warning "Enforcing `localtmp` Gres"
 
-    From January 31, we will enforce the allocated storage in `/tmp` on the local disk with quotas.
-    Jobs writing to `/tmp` beyond the quota in the job allocation will not function properly and probably crash with "out of disk quota" messages.
-
-Slurm tracks the available local storage above 100MB on nodes in the `localtmp` generic resource (aka Gres).
-The resource is counted in steps of 1MB, such that a node with 350GB of local storage would look as follows in `scontrol show node`:
+Slurm tracks the available local storage on nodes in the `localtmp` generic resource (aka Gres).
+Jobs writing to `/tmp` beyond the quota in the job allocation will not function properly and crash with "out of disk quota" messages.
+The resource is counted in steps of 1 Byte, such that a node with 350 GB of local storage would look as follows in `scontrol show node`:
 
 ```
 hpc-login-1 # scontrol show node hpc-cpu-1
@@ -48,17 +45,17 @@ NodeName=hpc-cpu-1 Arch=x86_64 CoresPerSocket=24
    [...]
    Gres=localtmp:350K
    [...]
-   CfgTRES=cpu=96,mem=360000M,billing=96,gres/localtmp=358400
+   CfgTRES=cpu=96,mem=360000M,billing=96,gres/localtmp=367001600
    [...]
 ```
 
-Each job is automaticaly granted 100MB of storage on the local disk which is sufficient for most standard programs.
+Each job is automaticaly granted 100 MB of storage on the local disk which is sufficient for most standard programs.
 If your job needs more temporary storage then you should either
 
 - use the `$HOME/scratch` volume (see [Best Practices: Temporary Files](../best-practice/temp-files.md))
 - specify a `localtmp` generic resource (described here)
 
-You can allocate the resource with `--gres=localtmp:SIZE` where `SIZE` is given in MB.
+You can allocate the resource with `--gres=localtmp:SIZE` where `SIZE` is given in Byte.
 
 ```
 hpc-login-1 # srun --gres=localtmp:100k --pty bash -i
@@ -73,7 +70,7 @@ NodeName=hpc-cpu-1 Arch=x86_64 CoresPerSocket=24
    [...]
 ```
 
-The first output tells us about the resource configured to be available to user jobs and the last line show us that `100k=102400` MB of local storage are allocated.
+The first output tells us about the resource configured to be available to user jobs and the last line show us that `100k=102400` Byte of local storage are allocated.
 
 You can also see the used resources in the details of your job:
 
