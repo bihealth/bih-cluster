@@ -10,7 +10,7 @@ repo_url: https://github.com/bihealth/bih-cluster/
 edit_uri: 'edit/main/bih-cluster/docs/'
 
 # Copyright
-copyright: 2016-2024, BIH HPC IT
+copyright: 2016-2026, BIH HPC IT
 
 # Theming, Configuration
 theme:
@@ -167,6 +167,7 @@ nav:
       - "Matlab": how-to/software/matlab.md
       - "Tensorflow": how-to/software/tensorflow.md
       - "Apptainer": how-to/software/apptainer.md
+      - "Alphafold": how-to/software/alphafold3.md
     - "Miscellaneous":
       - "Access HPC Talk": how-to/misc/hpc-talk.md
       - "Debug Software": how-to/misc/debug-software.md
